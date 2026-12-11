@@ -1,0 +1,20 @@
+# Build products and signed apps
+/linkbond
+/src/linkbond
+/relay/linkbond-linux-*
+*.app/
+*.test
+*.dSYM/
+
+# Local credentials and provisioning
+*.key
+*.pem
+*.p12
+*.mobileprovision
+*.provisionprofile
+.env
+.env.*
+
+# Finder metadata
+.DS_Store
+._*

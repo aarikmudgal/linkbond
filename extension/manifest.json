@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "LinkBond",
+  "version": "1.0",
+  "description": "Use Ethernet and an iPad USB hotspot for public file downloads when LinkBond is running.",
+  "minimum_chrome_version": "123",
+  "icons": {
+    "16": "icons/linkbond-16.png",
+    "32": "icons/linkbond-32.png",
+    "48": "icons/linkbond-48.png",
+    "128": "icons/linkbond-128.png"
+  },
+  "permissions": ["contextMenus"],
+  "host_permissions": ["http://127.0.0.1/*"],
+  "background": { "service_worker": "background.js" },
+  "content_scripts": [
+    {
+      "matches": ["https://*/*"],
+      "js": ["links.js"]
+    }
+  ]
+}

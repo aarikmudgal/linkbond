@@ -1,0 +1,964 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>LinkBond Downloads</title>
+  <style nonce="{{.Token}}">
+    :root {
+      color-scheme: light dark;
+      font: 16px/1.5 -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      --page: #f2f3f6;
+      --surface: #fff;
+      --ink: #1d1d21;
+      --secondary: #595b64;
+      --border: #dedfe4;
+      --field: #9597a1;
+      --accent: #0065ce;
+      --button: #0065ce;
+      --mobile: #b65010;
+      --success: #116843;
+      --error: #b02323;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --page: #171719;
+        --surface: #262629;
+        --ink: #f6f6f8;
+        --secondary: #bdbdc5;
+        --border: #424247;
+        --field: #797984;
+        --accent: #67b4ff;
+        --button: #006bd8;
+        --mobile: #ffac69;
+        --success: #7cdbad;
+        --error: #ff9490;
+      }
+    }
+    * { box-sizing: border-box }
+    body {
+      margin: 0;
+      padding: clamp(1rem, 5vh, 3.5rem) 1rem;
+      min-height: 100vh;
+      min-height: 100svh;
+      display: grid;
+      place-items: start center;
+      color: var(--ink);
+      background: var(--page);
+    }
+    main {
+      width: min(100%, 56rem);
+      min-width: 0;
+    }
+    .panel, article {
+      padding: clamp(1rem, 3vw, 1.65rem);
+      border: 1px solid var(--border);
+      border-radius: 1rem;
+      background: var(--surface);
+      box-shadow: 0 2px 9px rgba(0, 0, 0, .04);
+    }
+    h1, h2, h3 { margin: 0; line-height: 1.2 }
+    h1 { display: flex; align-items: center; gap: .55rem; font-size: 2rem; letter-spacing: -.035em }
+    h1 svg { width: 2.5rem; height: 2.5rem; flex: none }
+    h2 { font-size: 1.25rem; letter-spacing: -.02em }
+    header, .summary { display: flex; justify-content: space-between; align-items: baseline; gap: 0 1rem }
+    main > header { margin-bottom: 1.2rem; align-items: center }
+    section > header { margin: 1.65rem 0 .75rem; align-items: center }
+    p { margin: 0; color: var(--secondary); font-size: .9rem }
+    #service { font-weight: 500; font-size: .85rem }
+    #service.online { color: var(--success) }
+    #service::before { background: currentColor }
+    #overview { display: grid; grid-template-columns: repeat(3, 1fr); font-variant-numeric: tabular-nums }
+    #overview > div { min-width: 0 }
+    #overview > div + div { padding-left: 12%; border-left: 1px solid var(--border) }
+    #overview h2 { font-size: 1rem; letter-spacing: 0; font-weight: 600 }
+    #overview strong { font-size: clamp(1.4rem, 3.5vw, 2rem); letter-spacing: -.035em; color: var(--ink) }
+    .received { font-size: .82rem }
+    code { color: var(--secondary); font: .8em ui-monospace, monospace }
+    form { margin-top: 1.35rem; padding-top: 1rem; border-top: 1px solid var(--border) }
+    form header { margin-bottom: .35rem }
+    label { font-weight: 600 }
+    .controls { display: flex; gap: .65rem }
+    input, button { font: inherit; border-radius: .6rem; padding: .65rem .9rem }
+    input {
+      min-width: 0;
+      flex: 1;
+      color: var(--ink);
+      background: var(--surface);
+      border: 1px solid var(--field);
+    }
+    input::placeholder { color: var(--secondary) }
+    button {
+      padding-inline: 1.25rem;
+      border: none;
+      color: white;
+      background: var(--button);
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { filter: brightness(.93) }
+    button:disabled { opacity: .6; cursor: wait }
+    .text-button {
+      padding: .35rem 0;
+      font-size: .86rem;
+      color: var(--accent);
+      background: none;
+    }
+    .text-button:hover { text-decoration: underline }
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px }
+    #requirements { margin-top: .65rem }
+    #status { color: var(--accent); font-weight: 500; overflow-wrap: anywhere }
+    #status:not(:empty) { margin-top: .85rem }
+    #status.error, #action-error, #connection, .reason, .state.failed { color: var(--error) }
+    #connection, #action-error:not(:empty) { padding-block: .75rem }
+    a { color: var(--accent) }
+    #chart { margin-top: .9rem; padding-block: 1.1rem }
+    #chart header { margin: 0 0 .85rem; flex-wrap: nowrap }
+    #chart h2 { font-size: 1.1rem; white-space: nowrap }
+    #scope {
+      font: inherit;
+      font-size: .9rem;
+      width: min(58%, 21rem);
+      min-width: 0;
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--field);
+      border-radius: .45rem;
+      padding: .3rem .5rem;
+    }
+    #graph:not([hidden]) { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: 1.4rem; align-items: center }
+    #plot { display: block; width: 100%; height: 10rem; cursor: crosshair; touch-action: pan-y }
+    .axis { text-align: center; font-size: .8rem }
+    #readings { margin: 0; font-variant-numeric: tabular-nums }
+    #readings th, #readings td { padding-block: .3rem }
+    #readings tbody th::before {
+      width: 1rem;
+      height: 0;
+      vertical-align: .25em;
+      border-top: 3px solid var(--ink);
+      border-radius: 0;
+      background: none;
+    }
+    #readings .ethernet th::before { border-top: 3px dashed var(--accent) }
+    #readings .usb th::before { border-top: 3px dotted var(--mobile) }
+    #readings :is(th, td):last-child { font-weight: 600 }
+    #inspection { margin-top: .3rem; font-size: .8rem }
+    @media (max-width: 52rem) {
+      #graph:not([hidden]) { grid-template-columns: minmax(0, 1fr); gap: .5rem }
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 23rem), 1fr)); gap: .85rem }
+    article {
+      min-width: 0;
+      padding: 1.1rem 1.25rem;
+      font-variant-numeric: tabular-nums;
+    }
+    article header { align-items: center }
+    h3 { font-size: 1rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 1.5 }
+    .state { font-weight: 600; white-space: nowrap; font-size: .86rem; color: var(--secondary) }
+    .state.downloading { color: var(--accent) }
+    .state.complete { color: var(--success) }
+    .cancel { white-space: nowrap; padding: 0 }
+    .unstarted { align-self: start }
+    .unstarted .details { display: none }
+    .ethernet th::before, .ethernet h2::before { background: var(--accent) }
+    .usb th::before, .usb h2::before { background: var(--mobile) }
+    .details { margin-top: .45rem }
+    .pieces { margin-top: .4rem; position: relative }
+    .pieces canvas { display: block; width: 100%; cursor: crosshair; touch-action: pan-y }
+    .piece-focus {
+      position: absolute;
+      pointer-events: none;
+      outline: 1px solid black;
+      box-shadow: 0 0 0 2px white;
+    }
+    .piece-info {
+      position: absolute;
+      bottom: calc(100% + .4rem);
+      left: 0;
+      max-width: 100%;
+      z-index: 1;
+      padding: .45rem .7rem;
+      background: var(--ink);
+      color: var(--surface);
+      font-size: .82rem;
+      border-radius: .5rem;
+      white-space: pre-line;
+      overflow-wrap: anywhere;
+      pointer-events: none;
+    }
+    .key { display: flex; gap: .2rem .75rem; flex-wrap: wrap; margin-top: .35rem; font-size: .75rem }
+    .key span::before {
+      content: "";
+      display: inline-block;
+      width: 1.2rem;
+      height: .65rem;
+      margin-right: .3rem;
+      vertical-align: -.03em;
+      background: linear-gradient(90deg, var(--accent) 50%, var(--mobile) 50%);
+    }
+    .key .fetching::before {
+      background-image: repeating-linear-gradient(135deg, transparent 0 3px, var(--surface) 3px 4.5px),
+                        linear-gradient(90deg, var(--accent) 50%, var(--mobile) 50%);
+    }
+    .key .missing::before { background: var(--border) }
+    .summary { flex-wrap: wrap; font-size: .85rem }
+    .progress { color: var(--ink); font-weight: 500 }
+    table { width: 100%; margin-top: .75rem; border-collapse: collapse; font-size: .9rem }
+    th, td { text-align: right; padding: .16rem 0 .16rem .4rem }
+    th:first-child { text-align: left; padding-left: 0 }
+    th { font-weight: 500 }
+    thead { font-size: .83rem; color: var(--secondary) }
+    .requests { color: var(--secondary); font-size: .78rem; font-weight: 400; white-space: nowrap }
+    tbody th::before, .ethernet h2::before, .usb h2::before, #service::before {
+      content: "";
+      display: inline-block;
+      width: .55em;
+      height: .55em;
+      margin-right: .45em;
+      border-radius: 50%;
+      vertical-align: .06em;
+    }
+    tfoot th, tfoot td { font-weight: 600 }
+    .reason:not(:empty) { margin-top: .6rem; overflow-wrap: anywhere }
+    #empty { text-align: center; padding: 2rem 1rem; border: 1px dashed var(--field); border-radius: 1rem }
+    footer { margin: 1rem 0 }
+    kbd { color: var(--ink); font: inherit; font-weight: 500; white-space: nowrap }
+    @media (max-width: 38rem) {
+      #overview { grid-template-columns: 1fr 1fr; row-gap: 1rem }
+      #overview > div:first-child { grid-column: span 2; display: flex; gap: .25rem .6rem; flex-wrap: wrap; align-items: baseline }
+      #overview > div:nth-child(2) { padding-left: 0; border-left: 0 }
+      #overview > div:last-child { padding-left: .75rem }
+      #overview h2 { font-size: .9rem }
+      section > header { flex-wrap: wrap }
+    }
+    @media (max-width: 30rem) {
+      body { padding: 1rem .65rem }
+      article { padding: 1rem }
+      .controls { flex-direction: column }
+      table, thead { font-size: .8rem }
+      .requests:not(:empty) { display: block; margin-left: 1em }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>
+        <svg viewBox="0 0 128 128" aria-hidden="true" focusable="false">
+          <rect x="4" y="4" width="120" height="120" rx="29" fill="#122338"/>
+          <g fill="none" stroke-width="9" stroke-linecap="round">
+            <path d="M52 56 41 67a14 14 0 0 0 20 20l11-11" stroke="#72BEFF"/>
+            <path d="m56 52 11-11a14 14 0 0 1 20 20L76 72" stroke="#FFAC69"/>
+            <path d="m53 75 22-22" stroke="#F7FAFF"/>
+          </g>
+        </svg>
+        LinkBond
+      </h1>
+      <p id="service">Connecting…</p>
+    </header>
+    <p id="connection" role="status" hidden><span></span> <a href="/">Reload page</a></p>
+    <div class="panel">
+      <section id="overview" aria-label="Speed and bytes received this session">
+        <div>
+          <h2>Combined</h2><p><strong>—</strong> <span>Mbit/s</span></p><p class="received"></p>
+        </div>
+        <div class="ethernet">
+          <h2>Ethernet <code>{{.Ethernet}}</code></h2><p><strong>—</strong> <span>Mbit/s</span></p><p class="received"></p>
+        </div>
+        <div class="usb">
+          <h2>iPad USB <code>{{.USB}}</code></h2><p><strong>—</strong> <span>Mbit/s</span></p><p class="received"></p>
+        </div>
+      </section>
+      <form method="post">
+        <header>
+          <label for="url">Direct HTTPS file link</label>
+        </header>
+        <div class="controls">
+          <input id="url" type="url" placeholder="https://example.com/file.zip" required
+                 autocomplete="off" autocapitalize="off" spellcheck="false" aria-describedby="requirements">
+          <button type="submit">Download</button>
+        </div>
+        <p id="requirements">LinkBond gives Ethernet priority and adjusts the iPad’s share as speeds change. The iPad uses cellular data. The server must support byte ranges and identify the file version.</p>
+        <p id="status" role="status"></p>
+        <noscript>Enable JavaScript to start a download.</noscript>
+      </form>
+    </div>
+    <section id="chart" class="panel" hidden>
+      <header>
+        <h2>Speed</h2>
+        <select id="scope" aria-label="Download to chart">
+          <option value="">All downloads</option>
+        </select>
+      </header>
+      <p id="no-samples"></p>
+      <div id="graph" hidden>
+        <div>
+          <canvas id="plot" tabindex="0" role="slider" aria-label="Inspect speed by active time"
+                  aria-describedby="inspection" aria-valuemin="0"></canvas>
+          <p class="axis">Active time</p>
+        </div>
+        <div>
+          <table id="readings" aria-label="Speed measurements in Mbit/s">
+            <thead><tr><th scope="col">Mbit/s</th><th scope="col">Low</th><th scope="col">Peak</th><th scope="col" id="when"></th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Combined</th><td></td><td></td><td></td></tr>
+              <tr class="ethernet"><th scope="row">Ethernet</th><td></td><td></td><td></td></tr>
+              <tr class="usb"><th scope="row">iPad USB</th><td></td><td></td><td></td></tr>
+            </tbody>
+          </table>
+          <p id="inspection"></p>
+        </div>
+      </div>
+    </section>
+    <p id="action-error" role="alert"></p>
+    <section>
+      <header><h2>Downloads</h2><p id="count"></p></header>
+      <div class="grid" id="downloads"></div>
+      <p id="empty" hidden>Paste a link above or send a file from the browser extension.</p>
+    </section>
+    <section id="history" hidden>
+      <header>
+        <h2>History</h2>
+        <button class="text-button" id="clear" type="button">Clear finished</button>
+      </header>
+      <div class="grid" id="finished"></div>
+    </section>
+    <template id="item">
+      <article>
+        <header><h3 dir="auto"></h3><button class="text-button cancel" type="button">Cancel</button></header>
+        <p class="summary"><span class="state" role="status"></span><span class="time"></span></p>
+        <div class="details">
+          <p class="summary" role="progressbar"><span class="progress"></span><span class="parts"></span></p>
+          <div class="pieces" hidden>
+            <canvas role="slider" tabindex="0" aria-valuemin="1"></canvas>
+            <span class="piece-focus" hidden></span>
+            <span class="piece-info" role="tooltip" hidden></span>
+            <p class="key"><span>Verified</span><span class="fetching">In flight</span><span class="missing">Waiting</span>
+              <strong hidden title="This map shows evenly spaced samples across the file.">Sampled</strong>
+            </p>
+          </div>
+          <table>
+            <thead><tr><th scope="col">Link</th><th scope="col">Received</th><th scope="col">Share</th><th scope="col" class="rate"></th></tr></thead>
+            <tbody>
+              <tr class="ethernet"><th scope="row">Ethernet <span class="requests"></span></th><td></td><td></td><td></td></tr>
+              <tr class="usb"><th scope="row">iPad USB <span class="requests"></span></th><td></td><td></td><td></td></tr>
+            </tbody>
+            <tfoot><tr><th scope="row">Total</th><td></td><td></td><td></td></tr></tfoot>
+          </table>
+        </div>
+        <p class="reason"></p>
+      </article>
+    </template>
+    <footer>
+      <p>Up to four files download at once. Press <kbd>Ctrl-C</kbd> in Terminal to stop all downloads.</p>
+    </footer>
+  </main>
+  <script nonce="{{.Token}}">
+    const token = document.currentScript.nonce;
+    const form = document.querySelector("form");
+    const button = form.querySelector("[type=submit]");
+    const field = form.querySelector("input");
+    const message = document.getElementById("status");
+    let pending = "";
+
+    function show(text, error = false) {
+      pending = "";
+      message.classList.toggle("error", error);
+      message.textContent = text;
+    }
+
+    field.addEventListener("input", () => show(""));
+    form.addEventListener("submit", async event => {
+      event.preventDefault();
+      if (button.disabled) return;
+      const url = field.value.trim();
+      if (!url.toLowerCase().startsWith("https://")) {
+        show("Enter a direct file link starting with https://.", true);
+        field.focus();
+        return;
+      }
+      button.disabled = true;
+      field.readOnly = true;
+      show("Checking the file on both connections…");
+      try {
+        const response = await fetch("/api/prepare", {
+          method: "POST",
+          mode: "same-origin",
+          redirect: "error",
+          headers: {"Content-Type": "application/json", "X-Linkbond-Token": token},
+          body: JSON.stringify({url})
+        });
+        if (!response.ok) {
+          const detail = (await response.text()).trim();
+          show(detail || "Could not prepare this file. Check Terminal for details.", true);
+          return;
+        }
+        const {path} = await response.json();
+        if (!/^\/file\/[a-f0-9]+$/i.test(path)) {
+          show("Invalid download link. Reload this page and try again.", true);
+          return;
+        }
+        show("Starting the browser download. Allow downloads if prompted.");
+        pending = path.slice("/file/".length);
+        const link = document.createElement("a");
+        link.href = path;
+        link.download = "";
+        document.body.append(link);
+        link.click();
+        link.remove();
+        field.value = "";
+        refresh();
+      } catch {
+        show("Lost contact with LinkBond. Check Terminal, then reload this page.", true);
+      } finally {
+        button.disabled = false;
+        field.readOnly = false;
+      }
+    });
+
+    const list = document.getElementById("downloads");
+    const finished = document.getElementById("finished");
+    const service = document.getElementById("service");
+    const clear = document.getElementById("clear");
+    const template = document.getElementById("item");
+    const connection = document.getElementById("connection");
+    const rows = new Map();
+    let nextPoll;
+    const number = new Intl.NumberFormat(undefined, {maximumFractionDigits: 1});
+
+    function amount(bytes) {
+      const units = ["B", "KiB", "MiB", "GiB", "TiB"];
+      let unit = 0;
+      while (bytes >= 1024 && unit < units.length - 1) {
+        bytes /= 1024;
+        unit++;
+      }
+      return number.format(bytes) + " " + units[unit];
+    }
+
+    function duration(seconds) {
+      if (seconds < 1) return "<1s";
+      const minutes = Math.floor(seconds / 60);
+      if (minutes >= 60) return Math.floor(minutes / 60) + "h " + minutes % 60 + "m";
+      return (minutes ? minutes + "m " : "") + Math.floor(seconds % 60) + "s";
+    }
+
+    function speeds(d, active) {
+      const rates = active ? d.liveRates : d.bytes.map(n => d.elapsed ? n * 8 / 1e6 / d.elapsed : 0);
+      return rates && [rates[0], rates[1], rates[0] + rates[1]];
+    }
+
+    function rate(rates, i) {
+      if (!rates) return "—";
+      return rates[i] < 1 ? chartNumber(rates[i]) : number.format(rates[i]);
+    }
+
+    function overview(stats, active) {
+      const bytes = stats.bytes;
+      const total = bytes[0] + bytes[1];
+      const amounts = [...bytes, total];
+      const rates = speeds(stats, active);
+      document.querySelectorAll("#overview > div").forEach((item, column) => {
+        const i = [2, 0, 1][column];
+        item.querySelector("strong").textContent = total ? rate(rates, i) : "0";
+        item.querySelector("span").textContent = total && !active ? "Mbit/s avg" : "Mbit/s";
+        const received = item.querySelector(".received");
+        const share = i < 2 && total ? " · " + number.format(100 * amounts[i] / total) + "%" : " received";
+        received.textContent = amount(amounts[i]) + share;
+        received.title = amounts[i].toLocaleString() + " bytes verified this session";
+      });
+    }
+
+    function unfinished(d) {
+      return d.state === "downloading" || d.state === "queued";
+    }
+
+    // Each cell is a position in the file, read left to right, then down.
+    function pieceMap(row) {
+      const box = row.node.querySelector(".pieces");
+      const canvas = box.querySelector("canvas");
+      const cursor = box.querySelector(".piece-focus");
+      const info = box.querySelector(".piece-info");
+      const ctx = canvas.getContext("2d");
+      let cells, block, sampled, columns, w, h, tail, index = 0;
+
+      function highlight(i, visible) {
+        index = i;
+        const d = row.last;
+        // The server samples the middle part of each bin on large files.
+        const part = Math.floor((i + .5) * d.totalParts / cells.length);
+        const start = part * block, end = Math.min(d.size, start + block) - 1;
+        const code = cells[i];
+        let state = "Waiting";
+        if (code !== ".") {
+          const link = code.toUpperCase() === "E" ? "Ethernet" : "iPad USB";
+          state = (code === code.toUpperCase() ? "Verified" : "In flight") + " · " + link;
+        }
+        const label = (sampled ? "Sampled part " : "Part ") + number.format(part + 1) + " · " + state;
+        const offsets = "Bytes " + number.format(start) + "–" + number.format(end);
+        canvas.setAttribute("aria-valuenow", i + 1);
+        canvas.setAttribute("aria-valuetext", label + ". " + offsets);
+        cursor.hidden = info.hidden = !visible;
+        if (!visible) return;
+        info.textContent = label + "\n" + offsets;
+        cursor.style.left = i % columns * w + "px";
+        cursor.style.top = Math.floor(i / columns) * h + "px";
+        cursor.style.width = (i === cells.length - 1 ? w * tail : w) + "px";
+        cursor.style.height = h + "px";
+      }
+
+      function draw() {
+        const d = row.last;
+        cells = d?.pieceMap;
+        box.hidden = !cells;
+        const width = canvas.getBoundingClientRect().width;
+        if (!cells || !width) return;
+        const count = cells.length;
+        sampled = count < d.totalParts;
+        box.querySelector("strong").hidden = !sampled;
+        block = Math.min(2 << 20, Math.ceil(d.size / 2));
+        const cellSize = Math.min(12, Math.max(2.25, Math.sqrt(width * 72 / count)));
+        const lines = Math.ceil(count / Math.max(1, Math.floor(width / cellSize)));
+        columns = Math.ceil(count / lines);
+        // Keep a short final piece visible, including a one-byte remainder.
+        tail = sampled ? 1 : Math.min(1, Math.max(2 * columns / width, d.size / block - count + 1));
+        w = width / (lines === 1 ? columns - 1 + tail : columns);
+        h = Math.min(14, Math.max(2, Math.round(w)));
+        const ratio = devicePixelRatio;
+        canvas.style.height = lines * h + "px";
+        canvas.width = Math.round(width * ratio);
+        canvas.height = Math.round(lines * h * ratio);
+        const style = getComputedStyle(canvas);
+        const color = key => style.getPropertyValue("--" + key).trim();
+        function stripes(ink) {
+          const tile = document.createElement("canvas");
+          const n = tile.width = tile.height = Math.max(2, Math.round(Math.min(5, h) * ratio));
+          const brush = tile.getContext("2d");
+          brush.fillStyle = ink;
+          brush.fillRect(0, 0, n, n);
+          brush.strokeStyle = color("surface");
+          brush.lineWidth = n * .28;
+          for (let x = -n; x <= n; x += n) {
+            brush.moveTo(x, n);
+            brush.lineTo(x + n, 0);
+          }
+          brush.stroke();
+          return ctx.createPattern(tile, "repeat");
+        }
+        const paints = {".": color("border"), E: color("accent"), M: color("mobile")};
+        if (cells.includes("e")) paints.e = stripes(paints.E);
+        if (cells.includes("m")) paints.m = stripes(paints.M);
+        const gap = w >= 6 ? Math.round(ratio) : 0;
+        const pixel = value => Math.round(value * ratio);
+        for (let i = 0; i < count; i++) {
+          const col = i % columns, line = Math.floor(i / columns);
+          const x = pixel(col * w), y = pixel(line * h);
+          const end = pixel((col + (i === count - 1 ? tail : 1)) * w);
+          ctx.fillStyle = paints[cells[i]];
+          ctx.fillRect(x, y, Math.max(1, end - x - gap), pixel((line + 1) * h) - y - gap);
+        }
+        if (!gap) {
+          // Faint grid lines preserve the link color even in tiny cells.
+          ctx.fillStyle = color("surface");
+          ctx.globalAlpha = .22;
+          for (let i = 1; i < columns; i++) ctx.fillRect(pixel(i * w), 0, 1, canvas.height);
+          for (let i = 1; i < lines; i++) ctx.fillRect(0, pixel(i * h), canvas.width, 1);
+        }
+        canvas.setAttribute("aria-label", "Inspect file parts for " + d.name);
+        canvas.setAttribute("aria-valuemax", count);
+        highlight(Math.min(index, count - 1), !info.hidden);
+      }
+
+      function inspectPiece(e) {
+        const col = Math.min(columns - 1, Math.floor(e.offsetX / w));
+        const i = Math.floor(e.offsetY / h) * columns + col;
+        if (i < 0 || i >= cells.length || (i === cells.length - 1 && e.offsetX > (col + tail) * w)) {
+          hide();
+          return;
+        }
+        highlight(i, true);
+      }
+      function hide() { cursor.hidden = info.hidden = true }
+      canvas.addEventListener("pointerdown", inspectPiece);
+      canvas.addEventListener("pointermove", inspectPiece);
+      canvas.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hide() });
+      canvas.addEventListener("focus", () => highlight(index, true));
+      canvas.addEventListener("blur", hide);
+      canvas.addEventListener("keydown", e => {
+        const last = cells.length - 1;
+        const keys = {Home: 0, End: last, ArrowLeft: index - 1, ArrowRight: index + 1,
+                      ArrowUp: index - columns, ArrowDown: index + columns};
+        if (e.key === "Escape") hide();
+        if (!(e.key in keys)) return;
+        e.preventDefault();
+        highlight(Math.max(0, Math.min(last, keys[e.key])), true);
+      });
+      const observer = new ResizeObserver(() => requestAnimationFrame(draw));
+      observer.observe(canvas);
+      return {draw, observer};
+    }
+
+    function render(row, d, offline = false) {
+      const find = selector => row.node.querySelector(selector);
+      const active = d.state === "downloading";
+      const state = find(".state");
+      const label = offline ? "Last update" : d.state[0].toUpperCase() + d.state.slice(1);
+      if (state.textContent !== label) {
+        state.className = offline ? "state" : "state " + d.state;
+        state.textContent = label;
+      }
+      const mapChanged = row.last?.pieceMap !== d.pieceMap;
+      row.last = d;
+      find(".cancel").hidden = !unfinished(d) || offline;
+      find(".reason").textContent = d.error || "";
+      const unstarted = d.state === "queued" || (!active && d.elapsed === 0);
+      row.node.classList.toggle("unstarted", unstarted);
+      if (unstarted) {
+        find(".time").textContent = amount(d.size);
+        return;
+      }
+      const total = d.bytes[0] + d.bytes[1];
+      const percent = total === d.size ? 100 : Math.min(99.9, total * 100 / d.size);
+      if (mapChanged) row.map.draw();
+      const meter = find("[role=progressbar]");
+      const parts = number.format(d.parts) + " of " + number.format(d.totalParts) + " parts";
+      find(".parts").textContent = parts;
+      meter.setAttribute("aria-valuenow", percent.toFixed(1));
+      meter.setAttribute("aria-valuetext", number.format(percent) + "% · " + parts);
+      find(".progress").textContent = number.format(percent) + "% of " + amount(d.size);
+      const rates = offline ? null : speeds(d, active);
+      let timing = duration(d.elapsed) + " elapsed";
+      if (active && rates && rates[2] > 0 && total < d.size) {
+        timing += " · ~" + duration(Math.ceil((d.size - total) * 8 / 1e6 / rates[2])) + " left";
+      }
+      find(".time").textContent = timing;
+      find(".rate").textContent = active ? "Mbit/s" : "Avg Mbit/s";
+      const amounts = [...d.bytes, total];
+      row.node.querySelectorAll("tbody tr, tfoot tr").forEach((tr, i) => {
+        tr.cells[1].textContent = amount(amounts[i]);
+        tr.cells[1].title = amounts[i].toLocaleString() + " bytes";
+        if (i < 2) {
+          tr.cells[2].textContent = total ? number.format(100 * amounts[i] / total) + "%" : "—";
+          const count = d.inFlight?.[i];
+          tr.querySelector(".requests").textContent = active && !offline && Number.isInteger(count)
+            ? count + (count === 1 ? " request" : " requests") : "";
+        }
+        tr.cells[3].textContent = rate(rates, i);
+      });
+    }
+
+    async function action(control, path) {
+      const error = document.getElementById("action-error");
+      error.textContent = "";
+      control.disabled = true;
+      try {
+        const response = await fetch(path, {
+          method: "POST", mode: "same-origin", redirect: "error",
+          headers: {"X-Linkbond-Token": token}, signal: AbortSignal.timeout(5000)
+        });
+        if (!response.ok) error.textContent = await response.text();
+      } catch {
+        error.textContent = "Could not reach LinkBond. Check Terminal and try again.";
+      } finally {
+        control.disabled = false;
+        refresh();
+      }
+    }
+
+    clear.addEventListener("click", () => action(clear, "/api/clear"));
+
+    const scope = document.getElementById("scope");
+    const plot = document.getElementById("plot");
+    const graph = document.getElementById("graph");
+    const waiting = document.getElementById("no-samples");
+    const readings = [...document.querySelectorAll("#readings tbody tr")];
+    const precise = new Intl.NumberFormat(undefined, {maximumFractionDigits: 2});
+    const small = new Intl.NumberFormat(undefined, {maximumSignificantDigits: 2});
+    const left = 48, right = 6;
+    let points = [], peak = 0, cursorTime = null;
+
+    function chartNumber(n) {
+      if (n > 0 && n < .0001) return n.toExponential(1);
+      return n < .1 ? small.format(n) : precise.format(n);
+    }
+
+    function chartTime(seconds, clock = seconds >= 60) {
+      if (!clock) return chartNumber(seconds) + "s";
+      const pad = n => String(n).padStart(2, "0");
+      const minutes = Math.floor(seconds / 60);
+      const prefix = minutes < 60 ? minutes : Math.floor(minutes / 60) + ":" + pad(minutes % 60);
+      return prefix + ":" + pad(Math.floor(seconds % 60));
+    }
+
+    function reading(cell, value) {
+      cell.textContent = chartNumber(value);
+      cell.title = value + " Mbit/s";
+    }
+
+    function updateChart(stats, active) {
+      const files = stats.transfers.filter(d => d.elapsed > 0 || d.state === "downloading");
+      document.getElementById("chart").hidden = !files.length && !stats.elapsed;
+      if (scope.options.length !== files.length + 1 ||
+          files.some((d, i) => scope.options[i + 1].value !== d.id)) {
+        const selected = scope.value;
+        scope.options.length = 1;
+        const counts = new Map();
+        for (const d of files) {
+          const n = (counts.get(d.name) || 0) + 1;
+          scope.add(new Option(n === 1 ? d.name : d.name + " (" + n + ")", d.id));
+          counts.set(d.name, n);
+        }
+        if (files.some(d => d.id === selected)) scope.value = selected;
+        else if (selected) cursorTime = null;
+      }
+      // A selection can change while its previous response is in flight.
+      const chart = stats.chart;
+      if (chart.id !== scope.value) {
+        graph.hidden = true;
+        waiting.textContent = "Loading speed samples…";
+        return;
+      }
+      points = (chart.points || []).map(([t, eth, usb]) => [t, eth + usb, eth, usb]);
+      graph.hidden = !points.length;
+      if (!points.length) {
+        const file = files.find(d => d.id === scope.value);
+        waiting.textContent = (file ? unfinished(file) : active) ? "Collecting speed samples…" : "No speed samples.";
+        return;
+      }
+      waiting.textContent = "";
+      document.getElementById("inspection").textContent = points.length === 1
+        ? "One speed sample. Low and peak match."
+        : "Point to a time or use the arrow keys. Each sample averages up to 3 seconds.";
+      readings.forEach((row, i) => {
+        let low = Infinity, high = 0;
+        for (const point of points) {
+          low = Math.min(low, point[i + 1]);
+          high = Math.max(high, point[i + 1]);
+        }
+        reading(row.cells[1], low);
+        reading(row.cells[2], high);
+        if (i === 0) peak = high;
+      });
+      drawChart();
+    }
+
+    function currentIndex() {
+      if (cursorTime === null) return points.length - 1;
+      let nearest = 0;
+      for (let i = 1; i < points.length; i++) {
+        if (Math.abs(points[i][0] - cursorTime) < Math.abs(points[nearest][0] - cursorTime)) nearest = i;
+      }
+      return nearest;
+    }
+
+    function drawChart() {
+      const width = plot.clientWidth, height = plot.clientHeight;
+      if (!points.length || !width) return;
+      const ratio = window.devicePixelRatio;
+      if (plot.width !== Math.round(width * ratio) || plot.height !== Math.round(height * ratio)) {
+        plot.width = Math.round(width * ratio);
+        plot.height = Math.round(height * ratio);
+      }
+      const ctx = plot.getContext("2d");
+      ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+      ctx.clearRect(0, 0, width, height);
+      const style = getComputedStyle(plot);
+      const color = name => style.getPropertyValue("--" + name).trim();
+      const end = points[points.length - 1][0];
+      const step = 10 ** Math.floor(Math.log10((peak || 1) / 4));
+      const limit = peak ? Math.ceil(peak / step) * step : 1;
+      const x = t => left + (width - right - left) * t / (end || 1);
+      const y = value => height - 25 - (height - 45) * value / limit;
+      function line(x1, y1, x2, y2) {
+        ctx.beginPath();
+        ctx.moveTo(x1, y1);
+        ctx.lineTo(x2, y2);
+        ctx.stroke();
+      }
+      ctx.lineWidth = 1;
+      ctx.font = "12px system-ui";
+      ctx.fillStyle = color("secondary");
+      ctx.strokeStyle = color("border");
+      ctx.textAlign = "right";
+      ctx.fillText("Mbit/s", left - 8, 10);
+      for (let i = 0; i <= 4; i++) {
+        const value = limit * i / 4;
+        line(left, y(value), width - right, y(value));
+        ctx.fillText(chartNumber(value), left - 8, y(value) + 4, left - 8);
+      }
+      const ticks = width < 400 || end < 1 ? 2 : 4;
+      for (let i = 0; i <= ticks; i++) {
+        const t = i === ticks || end < 8 ? end * i / ticks : Math.round(end * i / ticks);
+        ctx.textAlign = i === 0 ? "left" : i === ticks ? "right" : "center";
+        ctx.fillText(chartTime(t, end >= 60), x(t), height - 5);
+      }
+      const chosen = points[currentIndex()];
+      document.getElementById("when").textContent = chartTime(chosen[0]);
+      const labels = [chartTime(chosen[0])];
+      ctx.strokeStyle = color("field");
+      line(x(chosen[0]), y(0), x(chosen[0]), y(limit));
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      readings.forEach((row, i) => {
+        const series = i + 1;
+        reading(row.cells[3], chosen[series]);
+        labels.push(row.cells[0].textContent + " " + row.cells[3].textContent + " Mbit/s");
+        ctx.strokeStyle = ctx.fillStyle = color(["ink", "accent", "mobile"][i]);
+        ctx.lineWidth = i === 0 ? 2.5 : 2;
+        ctx.setLineDash([[], [6, 4], [1, 4]][i]);
+        ctx.beginPath();
+        for (const point of points) ctx.lineTo(x(point[0]), y(point[series]));
+        ctx.stroke();
+        ctx.setLineDash([]);
+        ctx.beginPath();
+        ctx.arc(x(chosen[0]), y(chosen[series]), 4, 0, 2 * Math.PI);
+        ctx.fill();
+      });
+      plot.setAttribute("aria-valuemax", end);
+      plot.setAttribute("aria-valuenow", chosen[0]);
+      plot.setAttribute("aria-valuetext", labels.join(", "));
+    }
+
+    function inspect(event) {
+      if (!points.length) return;
+      cursorTime = (event.offsetX - left) / (plot.clientWidth - left - right) * points[points.length - 1][0];
+      drawChart();
+    }
+    function followLatest() {
+      cursorTime = null;
+      drawChart();
+    }
+    plot.addEventListener("pointerdown", inspect);
+    plot.addEventListener("pointermove", inspect);
+    plot.addEventListener("pointerleave", event => {
+      if (event.pointerType === "mouse") followLatest();
+    });
+    plot.addEventListener("blur", followLatest);
+    plot.addEventListener("keydown", event => {
+      const i = currentIndex(), last = points.length - 1;
+      const keys = {Home: 0, End: last, ArrowLeft: i - 1, ArrowDown: i - 1, ArrowRight: i + 1, ArrowUp: i + 1};
+      if (!(event.key in keys) || !points.length) return;
+      event.preventDefault();
+      cursorTime = points[Math.max(0, Math.min(last, keys[event.key]))][0];
+      drawChart();
+    });
+    scope.addEventListener("change", () => {
+      cursorTime = null;
+      graph.hidden = true;
+      waiting.textContent = "Loading speed samples…";
+      refresh();
+    });
+    new ResizeObserver(drawChart).observe(plot);
+    matchMedia("(prefers-color-scheme: dark)").addEventListener("change", () => {
+      drawChart();
+      for (const row of rows.values()) row.map.draw();
+    });
+
+    function update(stats) {
+      const items = stats.transfers;
+      const active = items.filter(d => d.state === "downloading");
+      const queued = items.filter(d => d.state === "queued");
+      const past = items.filter(d => !unfinished(d));
+      document.getElementById("count").textContent =
+        active.length + " active" + (queued.length ? " · " + queued.length + " queued" : "");
+      document.getElementById("empty").hidden = active.length + queued.length > 0;
+      document.getElementById("history").hidden = past.length === 0;
+      overview(stats, active.length > 0);
+      updateChart(stats, active.length > 0);
+      const ids = new Set(items.map(d => d.id));
+      if (pending && items.some(d => d.id === pending && d.state !== "queued")) show("");
+      for (const [id, row] of rows) {
+        if (!ids.has(id)) {
+          row.map.observer.disconnect();
+          row.node.remove();
+          rows.delete(id);
+        }
+      }
+      arrange(finished, past);
+      arrange(list, [...active, ...queued]);
+      return active.length + queued.length > 0;
+    }
+
+    function arrange(group, items) {
+      items.forEach((d, index) => {
+        let row = rows.get(d.id);
+        if (!row) {
+          const node = template.content.firstElementChild.cloneNode(true);
+          node.querySelector("h3").textContent = d.name;
+          node.querySelector("h3").title = d.name;
+          const cancel = node.querySelector(".cancel");
+          cancel.setAttribute("aria-label", "Cancel " + d.name);
+          cancel.addEventListener("click", () => action(cancel, "/api/cancel/" + encodeURIComponent(d.id)));
+          node.querySelector("[role=progressbar]").setAttribute("aria-label", d.name);
+          for (const requests of node.querySelectorAll(".requests")) {
+            requests.title = "Requests in flight. Both links fetch random file ranges out of order. Ethernet gets priority.";
+          }
+          node.querySelector("table").setAttribute("aria-label", "Transfer rates for " + d.name);
+          row = {node};
+          row.map = pieceMap(row);
+          rows.set(d.id, row);
+        }
+        if (row.node !== group.children[index]) group.insertBefore(row.node, group.children[index] || null);
+        if (!row.last || unfinished(row.last)) render(row, d);
+      });
+    }
+
+    function disconnected(text) {
+      if (pending) show("");
+      connection.hidden = false;
+      const note = connection.querySelector("span");
+      if (note.textContent === text) return;
+      note.textContent = text;
+      service.className = "";
+      service.textContent = "Disconnected";
+      scope.disabled = true;
+      clear.hidden = true;
+      document.getElementById("count").textContent = "";
+      document.querySelectorAll("#overview strong").forEach(n => n.textContent = "—");
+      for (const row of rows.values()) {
+        if (unfinished(row.last)) {
+          render(row, row.last, true);
+        }
+      }
+    }
+
+    function refresh() {
+      if (nextPoll) {
+        clearTimeout(nextPoll);
+        nextPoll = setTimeout(poll, 100);
+      }
+    }
+
+    async function poll() {
+      nextPoll = null;
+      let delay = 1800;
+      try {
+        const selection = scope.value;
+        const response = await fetch("/api/progress?chart=" + encodeURIComponent(selection), {
+          mode: "same-origin", redirect: "error", cache: "no-store",
+          headers: {"X-Linkbond-Token": token}, signal: AbortSignal.timeout(5000)
+        });
+        if (response.status === 403) {
+          disconnected("Linkbond restarted.");
+          return;
+        }
+        if (!response.ok) throw new Error();
+        if (update(await response.json())) delay = 500;
+        if (selection !== scope.value) delay = 100;
+        scope.disabled = false;
+        service.className = "online";
+        service.textContent = "Local service online";
+        clear.hidden = false;
+        if (!connection.hidden) {
+          connection.hidden = true;
+          connection.querySelector("span").textContent = "";
+        }
+      } catch {
+        disconnected("Lost contact with Linkbond. Check Terminal. Retrying…");
+      }
+      nextPoll = setTimeout(poll, delay);
+    }
+    poll();
+  </script>
+</body>
+</html>

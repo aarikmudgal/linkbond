@@ -1,0 +1,9 @@
+{
+  "relay": "",
+  "port": 7443,
+  "via": "",
+  "test_mib": 128,
+  "relay_ipv6": false,
+  "client_key": "~/.linkbond/client.key",
+  "relay_key": "relay.key"
+}
